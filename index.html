@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetBicho Premium - Sistema Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --secondary: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gradient: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        }
+
+        body {
+            background: var(--gradient);
+            color: white;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Telas de Autenticação */
+        .auth-screen {
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 500px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #ffcc00;
+            text-shadow: 0 2px 10px rgba(255, 204, 0, 0.3);
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .instructions h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #ff8e53);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--secondary), #27ae60);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #c0392b);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #e67e22);
+            color: white;
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            color: white;
+            border: 2px solid #ffcc00;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .message-success {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .message-error {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .message-info {
+            background: rgba(52, 152, 219, 0.2);
+            border: 1px solid var(--info);
+            color: var(--info);
+        }
+
+        /* Tela do Jogo */
+        .game-container {
+            display: none;
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .player-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .player-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 220px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .balance-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .balance-amount {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 0 2px 10px rgba(255, 204, 0, 0.3);
+        }
+
+        .game-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .betting-panel, .result-panel {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .panel-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .animals-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .animal-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .animal-card.selected {
+            border-color: #ffcc00;
+            background: rgba(142, 45, 226, 0.3);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(142, 45, 226, 0.4);
+        }
+
+        .animal-image {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            margin-bottom: 8px;
+        }
+
+        .animal-numbers {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .bet-controls {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .bet-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            font-size: 16px;
+        }
+
+        .spin-btn {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin: 20px 0;
+            box-shadow: 0 6px 20px rgba(0, 176, 155, 0.4);
+            transition: all 0.3s;
+        }
+
+        .spin-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 176, 155, 0.6);
+        }
+
+        .spin-btn:disabled {
+            background: rgba(255, 255, 255, 0.2);
+            cursor: not-allowed;
+        }
+
+        .result-display {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .result-animal {
+            font-size: 2.2rem;
+            margin: 15px 0;
+        }
+
+        .result-win {
+            color: #2ecc71;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .result-lose {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        /* Painel Administrativo */
+        .admin-panel {
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            display: none;
+            border: 2px solid #ffcc00;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffcc00;
+            margin-bottom: 5px;
+        }
+
+        .players-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 25px 0;
+        }
+
+        .player-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .player-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .player-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 10px 15px;
+            font-size: 14px;
+            width: auto;
+        }
+
+        /* Botão Admin Fixo */
+        .admin-fixed-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s;
+        }
+
+        .admin-fixed-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Modal de Login Admin */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid #ffcc00;
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-buttons .btn {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        /* Modal de Saque/Depósito */
+        .transaction-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .transaction-content {
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid var(--primary);
+        }
+
+        /* Seção de Links de Afiliado */
+        .affiliate-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .affiliate-link-container {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .affiliate-link {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            color: #333;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .withdraw-requests {
+            margin: 25px 0;
+        }
+
+        .withdraw-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .withdraw-info {
+            flex: 1;
+        }
+
+        .withdraw-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 968px) {
+            .game-area {
+                grid-template-columns: 1fr;
+            }
+            
+            .animals-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .game-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .balance-card {
+                min-width: 100%;
+            }
+            
+            .animals-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .player-item {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .withdraw-item {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .admin-fixed-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .auth-screen, .game-container, .admin-panel {
+                padding: 20px;
+            }
+            
+            .animals-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .bet-controls {
+                flex-direction: column;
+            }
+            
+            .affiliate-link-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Cadastro -->
+        <div class="auth-screen" id="register-screen">
+            <div class="auth-header">
+                <h2> BetBicho </h2>
+                <p style="opacity: 0.9; margin-top: 8px;">Cadastre-se e ganhe R$ 500,00 de bônus!</p>
+            </div>
+            
+            <div class="instructions">
+                <h3> Como Funciona:</h3>
+                <p>• <strong>Cadastro rápido</strong> com WhatsApp</p>
+                <p>• <strong>R$ 500,00 de bônus</strong> para apostar</p>
+                <p>• <strong>Jogue em qualquer dispositivo</strong></p>
+                <p>• <strong>Saque rápido</strong> e garantido</p>
+                <p>• <strong>Suporte via WhatsApp</strong>: (12) 98846-1978</p>
+            </div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label class="form-label">Nome Completo</label>
+                    <input type="text" class="form-input" id="register-name" placeholder="Seu nome completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">WhatsApp</label>
+                    <input type="text" class="form-input" id="register-phone" placeholder="Com DDD" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Senha</label>
+                    <input type="password" class="form-input" id="register-password" placeholder="Mínimo 6 caracteres" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    ✅ Cadastrar e Ganhar R$ 500,00
+                </button>
+                
+                <button type="button" class="btn btn-secondary" id="go-to-login">
+                     Já tenho cadastro
+                </button>
+
+                <button type="button" class="btn btn-admin" id="admin-access-btn">
+                     Acesso Administrativo
+                </button>
+            </form>
+            
+            <div id="register-message"></div>
+        </div>
+
+        <!-- Tela de Login -->
+        <div class="auth-screen" id="login-screen" style="display: none;">
+            <div class="auth-header">
+                <h2> Login BetBicho</h2>
+                <p style="opacity: 0.9; margin-top: 8px;">Acesse sua conta e continue apostando</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label">WhatsApp ou Admin</label>
+                    <input type="text" class="form-input" id="login-phone" placeholder="Seu WhatsApp ou 'admin'" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Senha</label>
+                    <input type="password" class="form-input" id="login-password" placeholder="Sua senha" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">🎮 Entrar no Jogo</button>
+                
+                <button type="button" class="btn btn-secondary" id="go-to-register">
+                     Fazer Cadastro
+                </button>
+
+                <button type="button" class="btn btn-admin" id="admin-login-btn">
+                     Acesso Administrativo
+                </button>
+            </form>
+            
+            <div id="login-message"></div>
+        </div>
+
+        <!-- Tela Principal do Jogo -->
+        <div class="game-container" id="game-screen">
+            <div class="game-header">
+                <div class="player-info">
+                    <div class="player-info-item"> <span id="player-display-name">-</span></div>
+                    <div class="player-info-item"> <span id="player-display-phone">-</span></div>
+                    <div class="player-info-item"> Saldo: R$ <span id="player-balance">0,00</span></div>
+                </div>
+                
+                <div class="balance-card">
+                    <div class="balance-label">Saldo Disponível</div>
+                    <div class="balance-amount" id="balance-display">R$ 0,00</div>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <div class="betting-panel">
+                    <h3 class="panel-title"> Faça sua Aposta</h3>
+                    
+                    <div class="instructions" style="margin-bottom: 20px;">
+                        <p><strong>Selecione até 24 bichos</strong> e digite o valor da aposta</p>
+                        <p><strong>Ganhe 18x</strong> se acertar o bicho sorteado!</p>
+                        <p><strong>Suporte WhatsApp:</strong> (12) 98846-1978</p>
+                    </div>
+
+                    <div class="animals-grid" id="animals-grid">
+                        <!-- Animais serão carregados via JavaScript -->
+                    </div>
+
+                    <div class="bet-controls">
+                        <input type="number" class="bet-input" id="bet-amount" placeholder="Valor da aposta (R$)" min="1" step="0.01">
+                        <button class="btn btn-primary" id="place-bet">✅ Fazer Aposta</button>
+                        <button class="btn btn-secondary" id="clear-bet">🔄 Limpar</button>
+                    </div>
+
+                    <div class="result-display">
+                        <div style="margin-bottom: 10px;">Aposta atual: <strong>R$ <span id="current-bet">0,00</span></strong></div>
+                        <div>Bichos selecionados: <strong><span id="selected-count">0</span>/24</strong></div>
+                    </div>
+                </div>
+
+                <div class="result-panel">
+                    <h3 class="panel-title"> Resultado</h3>
+                    
+                    <button class="spin-btn" id="spin-btn" disabled> Sortear</button>
+
+                    <div class="result-display" id="result-display" style="display: none;">
+                        <h3 style="margin-bottom: 15px;">🎊 Resultado do Sorteio</h3>
+                        <div class="result-animal" id="result-animal">-</div>
+                        <div id="result-message" style="margin: 15px 0;"></div>
+                        <div id="win-amount" style="font-size: 1.5rem; font-weight: bold; margin: 10px 0;"></div>
+                    </div>
+
+                    <div class="game-actions" style="margin-top: 20px;">
+                        <button class="btn btn-success" id="deposit-btn" style="margin-bottom: 10px;"> Depositar</button>
+                        <button class="btn btn-primary" id="withdraw-btn" style="margin-bottom: 10px;"> Sacar</button>
+                        <button class="btn btn-warning" id="whatsapp-support" style="margin-bottom: 10px;">📱 Suporte WhatsApp</button>
+                        <button class="btn btn-secondary" id="game-logout"> Sair</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel Administrativo -->
+        <div class="admin-panel" id="admin-panel">
+            <div class="auth-header">
+                <h2>⚙️ Painel Administrativo</h2>
+                <p style="opacity: 0.9; margin-top: 8px;">Gestão completa do sistema</p>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-players">0</div>
+                    <div>Total de Jogadores</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-balance">R$ 0</div>
+                    <div>Saldo Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-bets">0</div>
+                    <div>Apostas Hoje</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-profit">R$ 0</div>
+                    <div>Lucro do Dia</div>
+                </div>
+            </div>
+
+            <!-- Seção de Links de Afiliado -->
+            <div class="affiliate-section">
+                <h3 class="panel-title">🔗 Links de Afiliado</h3>
+                <p style="margin-bottom: 15px;">Compartilhe seu link único para cadastrar novos jogadores:</p>
+                
+                <div class="affiliate-link-container">
+                    <input type="text" class="affiliate-link" id="affiliate-link" readonly value="Carregando...">
+                    <button class="copy-btn" id="copy-link-btn">📋 Copiar</button>
+                </div>
+                
+                <div class="instructions" style="margin-top: 20px;">
+                    <p><strong>Como funciona:</strong></p>
+                    <p>• Jogadores cadastrados via seu link ficam vinculados a você</p>
+                    <p>• Todas as solicitações de saque vão para seu painel</p>
+                    <p>• Você recebe comissão sobre os ganhos dos seus indicados</p>
+                </div>
+            </div>
+
+            <!-- Seção de Solicitações de Saque -->
+            <div class="withdraw-requests">
+                <h3 class="panel-title">💸 Solicitações de Saque</h3>
+                <div id="withdraw-requests-list">
+                    <!-- Solicitações serão carregadas aqui -->
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>👥 Gestão de Jogadores</h3>
+                <p>Visualize, gerencie e adicione créditos aos jogadores</p>
+            </div>
+
+            <div class="players-list" id="players-list">
+                <!-- Lista de jogadores será carregada aqui -->
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Adicionar Créditos</label>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" class="form-input" id="admin-player-phone" placeholder="WhatsApp do jogador" style="flex: 1;">
+                    <input type="number" class="form-input" id="admin-credit-amount" placeholder="Valor R$" style="flex: 1;">
+                    <button class="btn btn-success btn-small" id="add-credits-btn"> Adicionar</button>
+                </div>
+            </div>
+
+            <div class="instructions" style="margin-top: 30px;">
+                <h3>🔧 Configurações do Sistema</h3>
+                <p>Altere a senha administrativa</p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Nova Senha Admin</label>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="password" class="form-input" id="new-admin-password" placeholder="Nova senha" style="flex: 1;">
+                    <button class="btn btn-warning btn-small" id="change-admin-password"> Alterar Senha</button>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary" id="admin-logout" style="margin-top: 20px;">🚪 Sair do Admin</button>
+        </div>
+    </div>
+
+    <!-- Botão Admin Fixo -->
+    <button class="admin-fixed-btn" id="admin-fixed-btn" style="display: none;" title="Acesso Administrativo">⚙️</button>
+
+    <!-- Modal de Login Admin -->
+    <div class="modal" id="admin-login-modal">
+        <div class="modal-content">
+            <h2>⚙️ Acesso Administrativo</h2>
+            <p style="margin-bottom: 20px;">Digite a senha de administrador:</p>
+            
+            <div class="form-group">
+                <input type="password" class="form-input" id="admin-password-input" placeholder="Senha administrativa">
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="confirm-admin-login">Acessar</button>
+                <button class="btn btn-secondary" id="cancel-admin-login">Cancelar</button>
+            </div>
+            
+            <div style="margin-top: 15px; font-size: 0.9rem; opacity: 0.7;">
+                💡 Dica: A senha padrão é "admin123"
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Depósito -->
+    <div class="transaction-modal" id="deposit-modal">
+        <div class="transaction-content">
+            <h2>💰 Solicitar Depósito</h2>
+            <p style="margin-bottom: 20px;">Informe o valor que deseja depositar:</p>
+            
+            <div class="form-group">
+                <input type="number" class="form-input" id="deposit-amount" placeholder="Valor em R$" min="1" step="0.01">
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="btn btn-success" id="confirm-deposit">Confirmar Depósito</button>
+                <button class="btn btn-secondary" id="cancel-deposit">Cancelar</button>
+            </div>
+            
+            <div style="margin-top: 15px; font-size: 0.9rem; opacity: 0.7;">
+                💡 Entre em contato pelo WhatsApp (12) 98846-1978 para finalizar o depósito
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Saque -->
+    <div class="transaction-modal" id="withdraw-modal">
+        <div class="transaction-content">
+            <h2>💸 Solicitar Saque</h2>
+            <p style="margin-bottom: 20px;">Informe o valor que deseja sacar:</p>
+            
+            <div class="form-group">
+                <input type="number" class="form-input" id="withdraw-amount" placeholder="Valor em R$" min="20" step="0.01">
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="confirm-withdraw">Confirmar Saque</button>
+                <button class="btn btn-secondary" id="cancel-withdraw">Cancelar</button>
+            </div>
+            
+            <div style="margin-top: 15px; font-size: 0.9rem; opacity: 0.7;">
+                💡 Valor mínimo para saque: R$ 20,00
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sistema Completo BetBicho - SISTEMA DE AFILIADOS
+        class BetBichoSystem {
+            constructor() {
+                this.db = new Database();
+                this.currentPlayer = null;
+                this.selectedAnimals = [];
+                this.currentBet = 0;
+                this.animals = this.getAnimalsData();
+                this.isAdmin = false;
+                this.currentAdmin = null;
+                
+                // Verificar se veio de um link de afiliado
+                this.checkAffiliateLink();
+                
+                // Inicialização imediata dos event listeners
+                this.initializeSystem();
+            }
+
+            initializeSystem() {
+                this.setupEventListeners();
+                this.renderAnimalsGrid();
+            }
+
+            checkAffiliateLink() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const affiliateId = urlParams.get('ref');
+                
+                if (affiliateId) {
+                    // Salvar o ID do afiliado no localStorage
+                    localStorage.setItem('current_affiliate', affiliateId);
+                    console.log('Jogador veio do afiliado:', affiliateId);
+                }
+            }
+
+            getAnimalsData() {
+                return [
+                    { id: 1, name: "Avestruz", dezenas: ["01", "02", "03", "04"], emoji: "🐦", image: "ave.jpeg" },
+                    { id: 2, name: "Águia", dezenas: ["05", "06", "07", "08"], emoji: "🦅", image: "agu.jpeg" },
+                    { id: 3, name: "Burro", dezenas: ["09", "10", "11", "12"], emoji: "🐴", image: "bur.jpeg" },
+                    { id: 4, name: "Borboleta", dezenas: ["13", "14", "15", "16"], emoji: "🦋", image: "bob.jpeg" },
+                    { id: 5, name: "Cachorro", dezenas: ["17", "18", "19", "20"], emoji: "🐶", image: "cac.jpeg" },
+                    { id: 6, name: "Cabra", dezenas: ["21", "22", "23", "24"], emoji: "🐐", image: "cab.jpeg" },
+                    { id: 7, name: "Carneiro", dezenas: ["25", "26", "27", "28"], emoji: "🐑", image: "car.jpeg" },
+                    { id: 8, name: "Camelo", dezenas: ["29", "30", "31", "32"], emoji: "🐪", image: "cam.jpeg" },
+                    { id: 9, name: "Cobra", dezenas: ["33", "34", "35", "36"], emoji: "🐍", image: "cob.jpeg" },
+                    { id: 10, name: "Coelho", dezenas: ["37", "38", "39", "40"], emoji: "🐰", image: "coe.jpeg" },
+                    { id: 11, name: "Cavalo", dezenas: ["41", "42", "43", "44"], emoji: "🐴", image: "cav.jpeg" },
+                    { id: 12, name: "Elefante", dezenas: ["45", "46", "47", "48"], emoji: "🐘", image: "ele.jpeg" },
+                    { id: 13, name: "Galo", dezenas: ["49", "50", "51", "52"], emoji: "🐓", image: "gal.jpeg" },
+                    { id: 14, name: "Gato", dezenas: ["53", "54", "55", "56"], emoji: "🐱", image: "gat.jpeg" },
+                    { id: 15, name: "Jacaré", dezenas: ["57", "58", "59", "60"], emoji: "🐊", image: "jac.jpeg" },
+                    { id: 16, name: "Leão", dezenas: ["61", "62", "63", "64"], emoji: "🦁", image: "lea.jpeg" },
+                    { id: 17, name: "Macaco", dezenas: ["65", "66", "67", "68"], emoji: "🐒", image: "mac.jpeg" },
+                    { id: 18, name: "Porco", dezenas: ["69", "70", "71", "72"], emoji: "🐷", image: "por.jpeg" },
+                    { id: 19, name: "Pavão", dezenas: ["73", "74", "75", "76"], emoji: "🦚", image: "pav.jpeg" },
+                    { id: 20, name: "Peru", dezenas: ["77", "78", "79", "80"], emoji: "🦃", image: "per.jpeg" },
+                    { id: 21, name: "Touro", dezenas: ["81", "82", "83", "84"], emoji: "🐂", image: "tou.jpeg" },
+                    { id: 22, name: "Tigre", dezenas: ["85", "86", "87", "88"], emoji: "🐯", image: "tig.jpeg" },
+                    { id: 23, name: "Urso", dezenas: ["89", "90", "91", "92"], emoji: "🐻", image: "urs.jpeg" },
+                    { id: 24, name: "Veado", dezenas: ["93", "94", "95", "96"], emoji: "🦌", image: "vea.jpeg" },
+                    { id: 25, name: "Vaca", dezenas: ["97", "98", "99", "00"], emoji: "🐮", image: "vac.jpeg" }
+                ];
+            }
+
+            setupEventListeners() {
+                console.log('Configurando event listeners...');
+                
+                // Navegação
+                document.getElementById('go-to-login').addEventListener('click', () => {
+                    console.log('Botão "Já tenho cadastro" clicado');
+                    this.showScreen('login');
+                });
+                
+                document.getElementById('go-to-register').addEventListener('click', () => {
+                    console.log('Botão "Fazer Cadastro" clicado');
+                    this.showScreen('register');
+                });
+                
+                document.getElementById('game-logout').addEventListener('click', () => this.logout());
+                document.getElementById('admin-logout').addEventListener('click', () => this.logoutAdmin());
+
+                // Botões de acesso administrativo
+                document.getElementById('admin-access-btn').addEventListener('click', () => {
+                    console.log('Botão "Acesso Administrativo" (cadastro) clicado');
+                    this.showAdminLogin();
+                });
+                
+                document.getElementById('admin-login-btn').addEventListener('click', () => {
+                    console.log('Botão "Acesso Administrativo" (login) clicado');
+                    this.showAdminLogin();
+                });
+                
+                document.getElementById('admin-fixed-btn').addEventListener('click', () => {
+                    console.log('Botão Admin Fixo clicado');
+                    this.showAdminLogin();
+                });
+
+                // Modal admin
+                document.getElementById('confirm-admin-login').addEventListener('click', () => this.handleAdminLogin());
+                document.getElementById('cancel-admin-login').addEventListener('click', () => this.hideAdminLogin());
+
+                // Formulários
+                document.getElementById('register-form').addEventListener('submit', (e) => this.handleRegister(e));
+                document.getElementById('login-form').addEventListener('submit', (e) => this.handleLogin(e));
+
+                // Jogo
+                document.getElementById('place-bet').addEventListener('click', () => this.placeBet());
+                document.getElementById('clear-bet').addEventListener('click', () => this.clearBet());
+                document.getElementById('spin-btn').addEventListener('click', () => this.spin());
+                document.getElementById('bet-amount').addEventListener('input', () => this.updateBetInfo());
+
+                // Admin
+                document.getElementById('add-credits-btn').addEventListener('click', () => this.addCredits());
+                document.getElementById('change-admin-password').addEventListener('click', () => this.changeAdminPassword());
+                document.getElementById('copy-link-btn').addEventListener('click', () => this.copyAffiliateLink());
+
+                // Ações do jogo
+                document.getElementById('deposit-btn').addEventListener('click', () => this.showDepositModal());
+                document.getElementById('withdraw-btn').addEventListener('click', () => this.showWithdrawModal());
+                document.getElementById('whatsapp-support').addEventListener('click', () => this.openWhatsApp());
+
+                // Modais de transação
+                document.getElementById('confirm-deposit').addEventListener('click', () => this.processDeposit());
+                document.getElementById('cancel-deposit').addEventListener('click', () => this.hideDepositModal());
+                document.getElementById('confirm-withdraw').addEventListener('click', () => this.processWithdraw());
+                document.getElementById('cancel-withdraw').addEventListener('click', () => this.hideWithdrawModal());
+
+                console.log('Event listeners configurados com sucesso!');
+            }
+
+            showScreen(screen) {
+                console.log('Mostrando tela:', screen);
+                
+                document.getElementById('register-screen').style.display = 'none';
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('game-screen').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'none';
+
+                if (screen === 'register') {
+                    document.getElementById('register-screen').style.display = 'block';
+                } else if (screen === 'login') {
+                    document.getElementById('login-screen').style.display = 'block';
+                } else if (screen === 'game') {
+                    document.getElementById('game-screen').style.display = 'block';
+                    // Mostrar botão admin fixo apenas se for admin
+                    document.getElementById('admin-fixed-btn').style.display = this.isAdmin ? 'flex' : 'none';
+                } else if (screen === 'admin') {
+                    document.getElementById('admin-panel').style.display = 'block';
+                    this.loadAdminPanel();
+                }
+            }
+
+            showMessage(message, type, elementId) {
+                const element = document.getElementById(elementId);
+                element.innerHTML = `<div class="message message-${type}">${message}</div>`;
+                
+                setTimeout(() => {
+                    element.innerHTML = '';
+                }, 5000);
+            }
+
+            renderAnimalsGrid() {
+                const grid = document.getElementById('animals-grid');
+                grid.innerHTML = '';
+
+                this.animals.forEach(animal => {
+                    const card = document.createElement('div');
+                    card.className = 'animal-card';
+                    card.innerHTML = `
+                        <img src="${animal.image}" alt="${animal.name}" class="animal-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjRjNGNEY2Ii8+Cjx0ZXh0IHg9IjI1IiB5PSIyOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjY2Ij4ke2FuaW1hbC5lbW9qaX08L3RleHQ+Cjwvc3ZnPgo='; this.alt='${animal.emoji}'">
+                        <div style="font-weight: 600; margin-bottom: 5px;">${animal.name}</div>
+                        <div class="animal-numbers">${animal.dezenas.join(', ')}</div>
+                    `;
+                    
+                    card.addEventListener('click', () => {
+                        this.toggleAnimalSelection(animal.id, card);
+                    });
+                    
+                    grid.appendChild(card);
+                });
+            }
+
+            toggleAnimalSelection(animalId, card) {
+                const index = this.selectedAnimals.indexOf(animalId);
+                
+                if (index === -1) {
+                    if (this.selectedAnimals.length >= 24) {
+                        this.showMessage('❌ Máximo de 24 bichos permitidos!', 'error', 'game-message');
+                        return;
+                    }
+                    this.selectedAnimals.push(animalId);
+                    card.classList.add('selected');
+                } else {
+                    this.selectedAnimals.splice(index, 1);
+                    card.classList.remove('selected');
+                }
+                
+                this.updateBetInfo();
+            }
+
+            updateBetInfo() {
+                const betAmount = parseFloat(document.getElementById('bet-amount').value) || 0;
+                const spinBtn = document.getElementById('spin-btn');
+                const selectedCount = document.getElementById('selected-count');
+                
+                selectedCount.textContent = this.selectedAnimals.length;
+                
+                if (this.currentPlayer && betAmount > 0 && this.selectedAnimals.length > 0 && betAmount <= this.currentPlayer.balance) {
+                    spinBtn.disabled = false;
+                } else {
+                    spinBtn.disabled = true;
+                }
+            }
+
+            async handleRegister(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('register-name').value.trim();
+                const phone = document.getElementById('register-phone').value.trim();
+                const password = document.getElementById('register-password').value.trim();
+
+                // Validações
+                if (!name || !phone || !password) {
+                    this.showMessage('❌ Preencha todos os campos!', 'error', 'register-message');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    this.showMessage('❌ Senha deve ter pelo menos 6 caracteres!', 'error', 'register-message');
+                    return;
+                }
+
+                // Gerar ID único para o jogador
+                const playerId = 'player_' + Date.now();
+                
+                // Verificar se veio de um link de afiliado
+                const affiliateId = localStorage.getItem('current_affiliate');
+                
+                const player = { 
+                    id: playerId,
+                    name, 
+                    phone, 
+                    password,
+                    affiliateId: affiliateId || null // Vincular ao afiliado se existir
+                };
+                
+                if (this.db.savePlayer(player)) {
+                    this.showMessage('✅ Cadastro realizado com sucesso! R$ 500,00 de bônus creditados.', 'success', 'register-message');
+                    document.getElementById('register-form').reset();
+                    
+                    // Se veio de link de afiliado, redirecionar para o admin
+                    if (affiliateId) {
+                        setTimeout(() => {
+                            this.currentAdmin = this.db.findAdminById(affiliateId);
+                            if (this.currentAdmin) {
+                                this.isAdmin = true;
+                                this.showScreen('admin');
+                                this.showMessage(`🎉 Novo jogador cadastrado via seu link!`, 'success', 'admin-message');
+                            } else {
+                                this.showScreen('login');
+                            }
+                        }, 2000);
+                    } else {
+                        setTimeout(() => {
+                            this.showScreen('login');
+                        }, 2000);
+                    }
+                } else {
+                    this.showMessage('❌ WhatsApp já cadastrado!', 'error', 'register-message');
+                }
+            }
+
+            async handleLogin(e) {
+                e.preventDefault();
+                
+                const phone = document.getElementById('login-phone').value.trim();
+                const password = document.getElementById('login-password').value.trim();
+
+                // Verificar se é acesso administrativo
+                const adminPassword = this.db.getAdminPassword();
+                if (phone === 'admin' && password === adminPassword) {
+                    this.isAdmin = true;
+                    this.currentAdmin = this.db.getCurrentAdmin();
+                    this.showScreen('admin');
+                    return;
+                }
+
+                const player = this.db.findPlayerByPhone(phone);
+                
+                if (player && player.password === password) {
+                    if (player.status !== 'active') {
+                        this.showMessage('❌ Sua conta está bloqueada! Entre em contato com o suporte.', 'error', 'login-message');
+                        return;
+                    }
+                    
+                    this.currentPlayer = player;
+                    player.lastLogin = new Date().toISOString();
+                    this.db.updatePlayer(player);
+                    
+                    this.showGameScreen();
+                    this.showMessage(`🎉 Bem-vindo de volta, ${player.name}!`, 'success', 'game-message');
+                } else {
+                    this.showMessage('❌ WhatsApp ou senha incorretos!', 'error', 'login-message');
+                }
+            }
+
+            showGameScreen() {
+                this.showScreen('game');
+                this.updatePlayerDisplay();
+            }
+
+            updatePlayerDisplay() {
+                if (this.currentPlayer) {
+                    document.getElementById('player-display-name').textContent = this.currentPlayer.name;
+                    document.getElementById('player-display-phone').textContent = this.currentPlayer.phone;
+                    document.getElementById('player-balance').textContent = this.currentPlayer.balance.toFixed(2);
+                    document.getElementById('balance-display').textContent = `R$ ${this.currentPlayer.balance.toFixed(2)}`;
+                }
+            }
+
+            placeBet() {
+                const betAmount = parseFloat(document.getElementById('bet-amount').value);
+                
+                if (!this.currentPlayer) {
+                    this.showMessage('❌ Faça login para apostar!', 'error', 'game-message');
+                    return;
+                }
+
+                if (betAmount > this.currentPlayer.balance) {
+                    this.showMessage('❌ Saldo insuficiente!', 'error', 'game-message');
+                    return;
+                }
+
+                if (this.selectedAnimals.length === 0) {
+                    this.showMessage('❌ Selecione pelo menos um bicho!', 'error', 'game-message');
+                    return;
+                }
+
+                if (betAmount < 1) {
+                    this.showMessage('❌ Valor mínimo da aposta é R$ 1,00!', 'error', 'game-message');
+                    return;
+                }
+
+                this.currentBet = betAmount;
+                this.currentPlayer.balance -= betAmount;
+                this.db.updatePlayer(this.currentPlayer);
+                
+                // Salvar aposta no banco de dados
+                this.db.saveBet({
+                    playerId: this.currentPlayer.id,
+                    animals: [...this.selectedAnimals],
+                    amount: betAmount,
+                    status: 'pending'
+                });
+
+                this.updatePlayerDisplay();
+                document.getElementById('current-bet').textContent = betAmount.toFixed(2);
+                this.showMessage(`✅ Aposta de R$ ${betAmount.toFixed(2)} realizada! Boa sorte!`, 'success', 'game-message');
+            }
+
+            clearBet() {
+                this.selectedAnimals = [];
+                this.currentBet = 0;
+                document.querySelectorAll('.animal-card.selected').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                document.getElementById('bet-amount').value = '';
+                document.getElementById('current-bet').textContent = '0,00';
+                document.getElementById('selected-count').textContent = '0';
+                document.getElementById('spin-btn').disabled = true;
+                document.getElementById('result-display').style.display = 'none';
+            }
+
+            spin() {
+                if (this.currentBet === 0 || this.selectedAnimals.length === 0) {
+                    this.showMessage('❌ Faça uma aposta primeiro!', 'error', 'game-message');
+                    return;
+                }
+
+                // Desabilitar botão durante animação
+                const spinBtn = document.getElementById('spin-btn');
+                spinBtn.disabled = true;
+                spinBtn.textContent = '🎰 Sorteando...';
+
+                // Animação de sorteio
+                this.animateSpin();
+
+                // Resultado final após animação
+                setTimeout(() => {
+                    this.finishSpin();
+                    spinBtn.textContent = '🎯 Sortear';
+                }, 3000);
+            }
+
+            animateSpin() {
+                const resultAnimal = document.getElementById('result-animal');
+                const resultDisplay = document.getElementById('result-display');
+                resultDisplay.style.display = 'block';
+
+                let count = 0;
+                const interval = setInterval(() => {
+                    const randomAnimal = this.animals[Math.floor(Math.random() * this.animals.length)];
+                    resultAnimal.innerHTML = `<img src="${randomAnimal.image}" alt="${randomAnimal.name}" style="width: 80px; height: 80px; margin-right: 10px;"> ${randomAnimal.name}`;
+                    
+                    count++;
+                    if (count > 15) {
+                        clearInterval(interval);
+                    }
+                }, 150);
+            }
+
+            finishSpin() {
+                const randomAnimal = this.animals[Math.floor(Math.random() * this.animals.length)];
+                const resultAnimal = document.getElementById('result-animal');
+                const resultMessage = document.getElementById('result-message');
+                const winAmount = document.getElementById('win-amount');
+
+                resultAnimal.innerHTML = `<img src="${randomAnimal.image}" alt="${randomAnimal.name}" style="width: 80px; height: 80px; margin-right: 10px;"> ${randomAnimal.name}`;
+
+                const won = this.selectedAnimals.includes(randomAnimal.id);
+                
+                if (won) {
+                    const prize = (this.currentBet / this.selectedAnimals.length) * 18;
+                    this.currentPlayer.balance += prize;
+                    this.db.updatePlayer(this.currentPlayer);
+                    
+                    resultMessage.innerHTML = '<div class="result-win">🎉 PARABÉNS! VOCÊ GANHOU!</div>';
+                    winAmount.textContent = `+ R$ ${prize.toFixed(2)}`;
+                    winAmount.style.color = '#2ecc71';
+                    
+                    // Registrar transação de ganho
+                    this.db.addTransaction({
+                        playerId: this.currentPlayer.id,
+                        type: 'win',
+                        amount: prize,
+                        description: `Ganho no jogo do bicho - ${randomAnimal.name}`
+                    });
+
+                    // Atualizar estatísticas
+                    this.db.updateAdminStats(this.currentBet, true);
+                    
+                    this.showMessage(`🎉 Você ganhou R$ ${prize.toFixed(2)}!`, 'success', 'game-message');
+                } else {
+                    resultMessage.innerHTML = '<div class="result-lose">😔 Não foi desta vez!</div>';
+                    winAmount.textContent = `- R$ ${this.currentBet.toFixed(2)}`;
+                    winAmount.style.color = '#e74c3c';
+                    
+                    // Registrar transação de perda
+                    this.db.addTransaction({
+                        playerId: this.currentPlayer.id,
+                        type: 'loss',
+                        amount: this.currentBet,
+                        description: `Aposta no jogo do bicho`
+                    });
+
+                    // Atualizar estatísticas
+                    this.db.updateAdminStats(this.currentBet, false);
+                    
+                    this.showMessage(`💸 Você perdeu R$ ${this.currentBet.toFixed(2)}. Tente novamente!`, 'error', 'game-message');
+                }
+
+                this.updatePlayerDisplay();
+                this.clearBet();
+            }
+
+            // SISTEMA DE DEPÓSITO E SAQUE
+            showDepositModal() {
+                document.getElementById('deposit-modal').style.display = 'flex';
+                document.getElementById('deposit-amount').value = '';
+            }
+
+            hideDepositModal() {
+                document.getElementById('deposit-modal').style.display = 'none';
+            }
+
+            showWithdrawModal() {
+                document.getElementById('withdraw-modal').style.display = 'flex';
+                document.getElementById('withdraw-amount').value = '';
+            }
+
+            hideWithdrawModal() {
+                document.getElementById('withdraw-modal').style.display = 'none';
+            }
+
+            processDeposit() {
+                const amount = parseFloat(document.getElementById('deposit-amount').value);
+                
+                if (!amount || amount <= 0) {
+                    alert('❌ Informe um valor válido para depósito!');
+                    return;
+                }
+
+                alert(`💰 Depósito de R$ ${amount.toFixed(2)} solicitado!\n\n📱 Entre em contato pelo WhatsApp:\n(12) 98846-1978\n\n💸 Envie o comprovante PIX para liberação imediata dos créditos!`);
+                
+                this.hideDepositModal();
+                this.showMessage(`✅ Depósito de R$ ${amount.toFixed(2)} solicitado! Entre em contato para finalizar.`, 'success', 'game-message');
+            }
+
+            processWithdraw() {
+                const amount = parseFloat(document.getElementById('withdraw-amount').value);
+                
+                if (!amount || amount <= 0) {
+                    alert('❌ Informe um valor válido para saque!');
+                    return;
+                }
+
+                if (amount < 20) {
+                    alert('❌ Valor mínimo para saque é R$ 20,00!');
+                    return;
+                }
+
+                if (!this.currentPlayer || amount > this.currentPlayer.balance) {
+                    alert('❌ Saldo insuficiente para saque!');
+                    return;
+                }
+
+                // Criar solicitação de saque
+                const withdrawRequest = {
+                    id: 'withdraw_' + Date.now(),
+                    playerId: this.currentPlayer.id,
+                    playerName: this.currentPlayer.name,
+                    playerPhone: this.currentPlayer.phone,
+                    amount: amount,
+                    status: 'pending',
+                    createdAt: new Date().toISOString(),
+                    affiliateId: this.currentPlayer.affiliateId
+                };
+
+                // Salvar solicitação de saque
+                this.db.saveWithdrawRequest(withdrawRequest);
+
+                // Processar saque
+                this.currentPlayer.balance -= amount;
+                this.db.updatePlayer(this.currentPlayer);
+
+                // Registrar transação de saque
+                this.db.addTransaction({
+                    playerId: this.currentPlayer.id,
+                    type: 'withdraw',
+                    amount: amount,
+                    description: 'Saque solicitado'
+                });
+
+                this.updatePlayerDisplay();
+                this.hideWithdrawModal();
+                
+                alert(`💸 Saque de R$ ${amount.toFixed(2)} solicitado com sucesso!\n\n⏳ Aguarde a aprovação do administrador.`);
+                
+                this.showMessage(`✅ Saque de R$ ${amount.toFixed(2)} solicitado com sucesso!`, 'success', 'game-message');
+            }
+
+            openWhatsApp() {
+                const message = "Olá! Gostaria de falar sobre o BetBicho.";
+                const whatsappUrl = `https://wa.me/5512988461978?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+
+            showAdminLogin() {
+                console.log('Abrindo modal de login admin');
+                document.getElementById('admin-login-modal').style.display = 'flex';
+            }
+
+            hideAdminLogin() {
+                document.getElementById('admin-login-modal').style.display = 'none';
+                document.getElementById('admin-password-input').value = '';
+            }
+
+            handleAdminLogin() {
+                const password = document.getElementById('admin-password-input').value;
+                const adminPassword = this.db.getAdminPassword();
+                
+                if (password === adminPassword) {
+                    this.isAdmin = true;
+                    this.currentAdmin = this.db.getCurrentAdmin();
+                    this.hideAdminLogin();
+                    this.showScreen('admin');
+                    this.showMessage('✅ Acesso administrativo concedido!', 'success', 'admin-message');
+                } else {
+                    alert('❌ Senha incorreta! Tente novamente.');
+                    document.getElementById('admin-password-input').value = '';
+                    document.getElementById('admin-password-input').focus();
+                }
+            }
+
+            loadAdminPanel() {
+                const players = this.db.getPlayers();
+                const adminData = this.db.getAdminData();
+
+                // Atualizar estatísticas
+                document.getElementById('total-players').textContent = players.length;
+                document.getElementById('total-balance').textContent = `R$ ${players.reduce((sum, p) => sum + p.balance, 0).toFixed(2)}`;
+                document.getElementById('total-bets').textContent = adminData.stats.dailyBets;
+                document.getElementById('total-profit').textContent = `R$ ${adminData.stats.dailyProfit.toFixed(2)}`;
+
+                // Atualizar link de afiliado
+                this.updateAffiliateLink();
+
+                // Carregar solicitações de saque
+                this.loadWithdrawRequests();
+
+                // Carregar lista de jogadores
+                const playersList = document.getElementById('players-list');
+                playersList.innerHTML = '';
+
+                if (players.length === 0) {
+                    playersList.innerHTML = '<div class="message message-info">Nenhum jogador cadastrado</div>';
+                    return;
+                }
+
+                players.forEach(player => {
+                    const playerItem = document.createElement('div');
+                    playerItem.className = 'player-item';
+                    playerItem.innerHTML = `
+                        <div style="flex: 1;">
+                            <div style="font-weight: bold; font-size: 1.1rem; margin-bottom: 5px;">${player.name}</div>
+                            <div style="opacity: 0.8; margin-bottom: 3px;">WhatsApp: ${player.phone}</div>
+                            <div style="opacity: 0.8;">Saldo: R$ ${player.balance.toFixed(2)} | Status: ${player.status === 'active' ? '✅ Ativo' : '❌ Bloqueado'}</div>
+                            <div style="opacity: 0.7; font-size: 0.9rem; margin-top: 5px;">
+                                Cadastro: ${new Date(player.createdAt).toLocaleDateString('pt-BR')}
+                                ${player.affiliateId ? '<br>📎 Cadastrado via afiliado' : ''}
+                            </div>
+                        </div>
+                        <div class="player-actions">
+                            <button class="btn btn-small ${player.status === 'active' ? 'btn-danger' : 'btn-success'}" onclick="window.betBichoSystem.togglePlayerStatus('${player.id}')">
+                                ${player.status === 'active' ? '❌ Bloquear' : '✅ Ativar'}
+                            </button>
+                        </div>
+                    `;
+                    playersList.appendChild(playerItem);
+                });
+            }
+
+            updateAffiliateLink() {
+                const adminId = this.db.getCurrentAdmin().id;
+                const baseUrl = window.location.origin + window.location.pathname;
+                const affiliateLink = `${baseUrl}?ref=${adminId}`;
+                
+                document.getElementById('affiliate-link').value = affiliateLink;
+            }
+
+            copyAffiliateLink() {
+                const linkInput = document.getElementById('affiliate-link');
+                linkInput.select();
+                document.execCommand('copy');
+                
+                // Feedback visual
+                const copyBtn = document.getElementById('copy-link-btn');
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copiado!';
+                
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                }, 2000);
+            }
+
+            loadWithdrawRequests() {
+                const requests = this.db.getWithdrawRequests();
+                const requestsList = document.getElementById('withdraw-requests-list');
+                requestsList.innerHTML = '';
+
+                if (requests.length === 0) {
+                    requestsList.innerHTML = '<div class="message message-info">Nenhuma solicitação de saque pendente</div>';
+                    return;
+                }
+
+                requests.forEach(request => {
+                    const requestItem = document.createElement('div');
+                    requestItem.className = 'withdraw-item';
+                    requestItem.innerHTML = `
+                        <div class="withdraw-info">
+                            <div style="font-weight: bold; margin-bottom: 5px;">${request.playerName}</div>
+                            <div style="opacity: 0.8; margin-bottom: 3px;">WhatsApp: ${request.playerPhone}</div>
+                            <div style="font-size: 1.2rem; font-weight: bold; color: #ffcc00;">R$ ${request.amount.toFixed(2)}</div>
+                            <div style="opacity: 0.7; font-size: 0.9rem; margin-top: 5px;">
+                                Solicitado: ${new Date(request.createdAt).toLocaleString('pt-BR')}
+                            </div>
+                        </div>
+                        <div class="withdraw-actions">
+                            <button class="btn btn-success btn-small" onclick="window.betBichoSystem.approveWithdraw('${request.id}')">✅ Aprovar</button>
+                            <button class="btn btn-danger btn-small" onclick="window.betBichoSystem.rejectWithdraw('${request.id}')">❌ Recusar</button>
+                        </div>
+                    `;
+                    requestsList.appendChild(requestItem);
+                });
+            }
+
+            approveWithdraw(requestId) {
+                const request = this.db.findWithdrawRequest(requestId);
+                if (request) {
+                    request.status = 'approved';
+                    this.db.updateWithdrawRequest(request);
+                    this.loadWithdrawRequests();
+                    this.showMessage('✅ Saque aprovado com sucesso!', 'success', 'admin-message');
+                }
+            }
+
+            rejectWithdraw(requestId) {
+                const request = this.db.findWithdrawRequest(requestId);
+                if (request) {
+                    // Devolver o valor para o jogador
+                    const player = this.db.findPlayerById(request.playerId);
+                    if (player) {
+                        player.balance += request.amount;
+                        this.db.updatePlayer(player);
+                    }
+                    
+                    request.status = 'rejected';
+                    this.db.updateWithdrawRequest(request);
+                    this.loadWithdrawRequests();
+                    this.showMessage('❌ Saque recusado! Valor devolvido ao jogador.', 'success', 'admin-message');
+                }
+            }
+
+            togglePlayerStatus(playerId) {
+                const player = this.db.findPlayerById(playerId);
+                if (player) {
+                    player.status = player.status === 'active' ? 'blocked' : 'active';
+                    this.db.updatePlayer(player);
+                    this.loadAdminPanel();
+                    
+                    if (this.currentPlayer && this.currentPlayer.id === playerId && player.status === 'blocked') {
+                        this.logout();
+                        this.showMessage('❌ Sua conta foi bloqueada pelo administrador!', 'error', 'login-message');
+                    }
+                }
+            }
+
+            addCredits() {
+                const phone = document.getElementById('admin-player-phone').value.trim();
+                const amount = parseFloat(document.getElementById('admin-credit-amount').value);
+
+                if (!phone || !amount || amount <= 0) {
+                    alert('❌ Preencha WhatsApp e valor corretamente!');
+                    return;
+                }
+
+                const player = this.db.findPlayerByPhone(phone);
+                if (!player) {
+                    alert('❌ Jogador não encontrado!');
+                    return;
+                }
+
+                player.balance += amount;
+                this.db.updatePlayer(player);
+
+                // Registrar transação
+                this.db.addTransaction({
+                    playerId: player.id,
+                    type: 'admin_credit',
+                    amount: amount,
+                    description: 'Crédito administrativo'
+                });
+
+                alert(`✅ R$ ${amount.toFixed(2)} adicionados para ${player.name}!`);
+                document.getElementById('admin-player-phone').value = '';
+                document.getElementById('admin-credit-amount').value = '';
+                
+                this.loadAdminPanel();
+            }
+
+            changeAdminPassword() {
+                const newPassword = document.getElementById('new-admin-password').value.trim();
+                
+                if (!newPassword || newPassword.length < 6) {
+                    alert('❌ A nova senha deve ter pelo menos 6 caracteres!');
+                    return;
+                }
+                
+                this.db.setAdminPassword(newPassword);
+                document.getElementById('new-admin-password').value = '';
+                alert('✅ Senha administrativa alterada com sucesso!');
+            }
+
+            logout() {
+                this.currentPlayer = null;
+                this.isAdmin = false;
+                this.currentAdmin = null;
+                this.clearBet();
+                this.showScreen('login');
+                document.getElementById('login-form').reset();
+                document.getElementById('admin-fixed-btn').style.display = 'none';
+            }
+
+            logoutAdmin() {
+                this.isAdmin = false;
+                this.currentAdmin = null;
+                this.showScreen('login');
+                document.getElementById('admin-fixed-btn').style.display = 'none';
+            }
+        }
+
+        // Sistema de Banco de Dados
+        class Database {
+            constructor() {
+                this.initializeDatabase();
+            }
+
+            initializeDatabase() {
+                if (!localStorage.getItem('betbicho_players')) {
+                    localStorage.setItem('betbicho_players', JSON.stringify([]));
+                }
+                if (!localStorage.getItem('betbicho_bets')) {
+                    localStorage.setItem('betbicho_bets', JSON.stringify([]));
+                }
+                if (!localStorage.getItem('betbicho_transactions')) {
+                    localStorage.setItem('betbicho_transactions', JSON.stringify([]));
+                }
+                if (!localStorage.getItem('betbicho_withdraw_requests')) {
+                    localStorage.setItem('betbicho_withdraw_requests', JSON.stringify([]));
+                }
+                if (!localStorage.getItem('betbicho_admin')) {
+                    localStorage.setItem('betbicho_admin', JSON.stringify({
+                        stats: {
+                            totalProfit: 0,
+                            dailyBets: 0,
+                            dailyProfit: 0,
+                            lastReset: new Date().toDateString()
+                        },
+                        adminPassword: 'admin123', // Senha padrão
+                        currentAdmin: {
+                            id: 'admin_' + Date.now(),
+                            name: 'Administrador Principal',
+                            createdAt: new Date().toISOString()
+                        }
+                    }));
+                }
+
+                // Resetar estatísticas diárias se for um novo dia
+                this.resetDailyStatsIfNeeded();
+            }
+
+            resetDailyStatsIfNeeded() {
+                const adminData = this.getAdminData();
+                const today = new Date().toDateString();
+                
+                if (adminData.stats.lastReset !== today) {
+                    adminData.stats.dailyBets = 0;
+                    adminData.stats.dailyProfit = 0;
+                    adminData.stats.lastReset = today;
+                    localStorage.setItem('betbicho_admin', JSON.stringify(adminData));
+                }
+            }
+
+            // Players operations
+            getPlayers() {
+                return JSON.parse(localStorage.getItem('betbicho_players') || '[]');
+            }
+
+            savePlayer(player) {
+                const players = this.getPlayers();
+                
+                // Verificar se WhatsApp já existe
+                if (players.find(p => p.phone === player.phone)) {
+                    return false;
+                }
+                
+                player.createdAt = new Date().toISOString();
+                player.lastLogin = new Date().toISOString();
+                player.balance = 500.00; // Bônus inicial de R$ 500,00
+                player.status = 'active';
+                player.totalDeposits = 0;
+                player.totalWithdrawals = 0;
+                player.totalBets = 0;
+                player.totalWins = 0;
+                
+                players.push(player);
+                localStorage.setItem('betbicho_players', JSON.stringify(players));
+                
+                // Registrar transação de bônus
+                this.addTransaction({
+                    playerId: player.id,
+                    type: 'bonus',
+                    amount: 500.00,
+                    description: 'Bônus de cadastro'
+                });
+                
+                return true;
+            }
+
+            updatePlayer(player) {
+                const players = this.getPlayers();
+                const index = players.findIndex(p => p.id === player.id);
+                if (index !== -1) {
+                    players[index] = player;
+                    localStorage.setItem('betbicho_players', JSON.stringify(players));
+                    return true;
+                }
+                return false;
+            }
+
+            findPlayerById(id) {
+                const players = this.getPlayers();
+                return players.find(p => p.id === id);
+            }
+
+            findPlayerByPhone(phone) {
+                const players = this.getPlayers();
+                return players.find(p => p.phone === phone);
+            }
+
+            // Bets operations
+            saveBet(bet) {
+                const bets = JSON.parse(localStorage.getItem('betbicho_bets') || '[]');
+                bet.id = Date.now().toString();
+                bet.createdAt = new Date().toISOString();
+                bets.push(bet);
+                localStorage.setItem('betbicho_bets', JSON.stringify(bets));
+                
+                // Atualizar estatísticas do jogador
+                const player = this.findPlayerById(bet.playerId);
+                if (player) {
+                    player.totalBets = (player.totalBets || 0) + 1;
+                    this.updatePlayer(player);
+                }
+                
+                // Atualizar estatísticas administrativas
+                this.updateAdminStats(bet.amount, false);
+            }
+
+            // Transactions operations
+            addTransaction(transaction) {
+                const transactions = JSON.parse(localStorage.getItem('betbicho_transactions') || '[]');
+                transaction.id = Date.now().toString();
+                transaction.createdAt = new Date().toISOString();
+                transactions.push(transaction);
+                localStorage.setItem('betbicho_transactions', JSON.stringify(transactions));
+            }
+
+            // Withdraw requests operations
+            getWithdrawRequests() {
+                return JSON.parse(localStorage.getItem('betbicho_withdraw_requests') || '[]');
+            }
+
+            saveWithdrawRequest(request) {
+                const requests = this.getWithdrawRequests();
+                requests.push(request);
+                localStorage.setItem('betbicho_withdraw_requests', JSON.stringify(requests));
+            }
+
+            findWithdrawRequest(id) {
+                const requests = this.getWithdrawRequests();
+                return requests.find(r => r.id === id);
+            }
+
+            updateWithdrawRequest(request) {
+                const requests = this.getWithdrawRequests();
+                const index = requests.findIndex(r => r.id === request.id);
+                if (index !== -1) {
+                    requests[index] = request;
+                    localStorage.setItem('betbicho_withdraw_requests', JSON.stringify(requests));
+                    return true;
+                }
+                return false;
+            }
+
+            // Admin operations
+            getAdminData() {
+                return JSON.parse(localStorage.getItem('betbicho_admin'));
+            }
+
+            getCurrentAdmin() {
+                const adminData = this.getAdminData();
+                return adminData.currentAdmin;
+            }
+
+            findAdminById(id) {
+                const adminData = this.getAdminData();
+                if (adminData.currentAdmin.id === id) {
+                    return adminData.currentAdmin;
+                }
+                return null;
+            }
+
+            getAdminPassword() {
+                const adminData = this.getAdminData();
+                return adminData.adminPassword || 'admin123';
+            }
+
+            setAdminPassword(newPassword) {
+                const adminData = this.getAdminData();
+                adminData.adminPassword = newPassword;
+                localStorage.setItem('betbicho_admin', JSON.stringify(adminData));
+            }
+
+            updateAdminStats(amount, isWin) {
+                const adminData = this.getAdminData();
+                adminData.stats.dailyBets += 1;
+                
+                if (isWin) {
+                    adminData.stats.dailyProfit -= amount * 17; // Pagamento 18x (1x já foi debitado)
+                    adminData.stats.totalProfit -= amount * 17;
+                } else {
+                    adminData.stats.dailyProfit += amount;
+                    adminData.stats.totalProfit += amount;
+                }
+                
+                localStorage.setItem('betbicho_admin', JSON.stringify(adminData));
+            }
+        }
+
+        // Inicializar o sistema quando a página carregar
+        let betBichoSystem;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM carregado, inicializando sistema...');
+            betBichoSystem = new BetBichoSystem();
+            // Tornar o sistema globalmente acessível
+            window.betBichoSystem = betBichoSystem;
+            console.log('Sistema BetBicho inicializado com sucesso!');
+        });
+
+        // Fallback caso o DOMContentLoaded não funcione
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSystem);
+        } else {
+            initSystem();
+        }
+
+        function initSystem() {
+            console.log('Inicializando sistema BetBicho...');
+            betBichoSystem = new BetBichoSystem();
+            window.betBichoSystem = betBichoSystem;
+        }
+    </script>
+</body>
+</html>
